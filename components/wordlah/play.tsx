@@ -152,7 +152,7 @@ export function WordlahPlay() {
 
   return (
     <div ref={root} className="wlp">
-      {/* the floating install bar: the App Store on an iPhone or a computer once it has WordLah, the beta on Android */}
+      {/* the floating install bar: the App Store on an iPhone or a computer once it has WordLah, the waitlist on Android */}
       <div className="install glass-pill hide" role="complementary" aria-label={`Get ${w.name}`}>
         <img src={ICON} alt="" width={26} height={26} />
         {IOS ? (
@@ -168,7 +168,7 @@ export function WordlahPlay() {
         {!PLAY && (
           <>
             <span className="only-android">{P.bar.android}</span>
-            <Link className="get only-android" href="/wordlah/beta">
+            <Link className="get only-android" href="/wordlah/android">
               {P.bar.join}
             </Link>
           </>

@@ -37,11 +37,12 @@ export const wordlah = {
   ogImage: "https://wordlah.shoopi.dev/wordlah/og.jpg", // 1200x630, public/wordlah/og.jpg
   ogAlt: "WordLah: the Merlion over a dusk sky, above the words A daily Singlish word game",
   // /get sends a phone to its store once the app is live there, and until then to `soon`: an iPhone to the /ios waitlist,
-  // an Android phone to the /beta while the closed test needs testers. date: the day it lands, as /ios or /android
+  // an Android phone to the /android waitlist (the closed test has its testers since 2026-11-30; it sent them to /beta
+  // before). date: the day it lands, as /ios or /android
   // says it ("November 12"); empty until the store says
   store: {
     ios: { status: "live" as "soon" | "live", url: "https://apps.apple.com/app/wordlah-singlish-word-game/id6827368191", date: "", soon: "/ios" },
-    android: { status: "soon" as "soon" | "live", url: "", date: "", soon: "/beta" },
+    android: { status: "soon" as "soon" | "live", url: "", date: "" },
   },
   // until Google Play opens the app to everyone: a closed test needs 12 testers for 14 days (/beta, unlisted, as
   // Eureka's). shoopi-testers is the one group for all the apps
@@ -58,8 +59,8 @@ export const wordlah = {
    */
   play: {
     adults: "Free to play, with ads. For adults 18 and over.",
-    // the floating install bar: on an iPhone or a computer, the App Store once it has WordLah; on Android, the beta
-    bar: { ios: "Out now on iPhone", soon: "Coming to iPhone and Android", android: "Coming to Android", get: "App Store", join: "Join the beta" },
+    // the floating install bar: on an iPhone or a computer, the App Store once it has WordLah; on Android, the waitlist
+    bar: { ios: "Out now on iPhone", soon: "Coming to iPhone and Android", android: "Coming to Android", get: "App Store", join: "Join the waitlist" },
     waitlist: ["On Android?", "Join the waitlist"],
     card: {
       kicker: "after every game",

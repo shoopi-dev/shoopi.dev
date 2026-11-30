@@ -36,12 +36,13 @@ assert.equal(storeLink(ANDROID_INSTAGRAM, "web", { ...both, android: { status: "
 assert.equal(storeLink(ANDROID_INSTAGRAM, "web", { ...both, android: { status: "live", url: "" } }), `${home}/android`);
 assert.equal(storeLink(IPHONE_INSTAGRAM, "web", both), appStore("web"));
 
-// WordLah before either store: an iPhone lands on its /ios waitlist, an Android phone on its /beta, a computer at home
-const wl = { ios: { status: "soon" as const, url: "", soon: "/ios" }, android: { status: "soon" as const, url: "", soon: "/beta" } };
+// WordLah before either store: an iPhone lands on its /ios waitlist, an Android phone on the /android waitlist, a computer
+// at home
+const wl = { ios: { status: "soon" as const, url: "", soon: "/ios" }, android: { status: "soon" as const, url: "" } };
 const wlHome = "https://wordlah.shoopi.dev";
 assert.equal(storeLink(IPHONE_SAFARI, "reddit", wl, wlHome), `${wlHome}/ios`);
 assert.equal(storeLink(IPAD, "web", wl, wlHome), `${wlHome}/ios`);
-assert.equal(storeLink(ANDROID_INSTAGRAM, "web", wl, wlHome), `${wlHome}/beta`);
+assert.equal(storeLink(ANDROID_INSTAGRAM, "web", wl, wlHome), `${wlHome}/android`);
 assert.equal(storeLink(MAC, "web", wl, wlHome), wlHome);
 // once the App Store has it, an iPhone goes there with its campaign
 const wlIos = "https://apps.apple.com/app/id6827368191";
