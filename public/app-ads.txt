@@ -1,2 +1,2 @@
-# WordLah (dev.shoopi.wordlah) on Google AdMob
+# WordLah (dev.shoopi.wordlah) and Veggies Beach (dev.shoopi.veggies) on Google AdMob, one publisher account
 google.com, pub-2103650263713650, DIRECT, f08c47fec0942fa0
