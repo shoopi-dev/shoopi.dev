@@ -36,8 +36,8 @@ export const veggies = {
     "Tap tiles into your basket and clear them in threes before the tide comes in. A new daily challenge every day, and 128 paper tiles to collect.",
   support,
   updated: "2026-12-08",
-  url: "https://shoopi.dev/veggies",
-  ogImage: "https://shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
+  url: "https://veggies.shoopi.dev",
+  ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
   ogAlt: "Veggies Beach: the app icon, an avocado with a pepper, an onion, a dragon fruit and grapes on the sea, beside the name",
   store: {
     ios: { status: "soon" as "soon" | "live", url: "" },
