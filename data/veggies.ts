@@ -43,6 +43,13 @@ export const veggies = {
     ios: { status: "soon" as "soon" | "live", url: "" },
     android: { status: "soon" as "soon" | "live", url: "" },
   },
+  // until Google Play opens the game to everyone: a closed test needs 12 testers for 14 days (/beta, unlisted, as
+  // WordLah's and Eureka's). shoopi-testers is the one group for all the apps
+  beta: {
+    group: "https://groups.google.com/g/shoopi-testers",
+    optIn: "https://play.google.com/apps/testing/dev.shoopi.veggies",
+    install: "https://play.google.com/store/apps/details?id=dev.shoopi.veggies",
+  },
 
   faq: [
     {
@@ -79,7 +86,7 @@ export const veggies = {
     },
     {
       q: "I watched a short ad and got nothing.",
-      a: `The reward comes only when the ad has played to the end; closing it early gives nothing. If no ad is ready, the game says "No ad right now": try again in a minute or two, and if ads never load on one Wi-Fi, it may block them, so try mobile data. If you watched it through and still got nothing, email me with your player ID and the time it happened.`,
+      a: `The reward comes only when the ad has played to the end; closing it early gives nothing. If no ad is ready, the game says "No ads available right now": try again in a minute or two, and if ads never load on one Wi-Fi, it may block them, so try mobile data. If you watched it through and still got nothing, email me with your player ID and the time it happened.`,
     },
     {
       q: "How do I remove the ads?",
