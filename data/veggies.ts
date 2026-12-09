@@ -21,7 +21,7 @@ export const supportMail = (() => {
 
 /**
  * Everything the Veggies Beach pages say. Keep it true to what the game does: the game repo
- * (~/Dev/VeggiesBeach/game, its README's Ads, Analytics, Purchases, Settings and Leaderboards sections) is where each
+ * (~/Dev/VeggiesBeach/game, its README's Ads, Analytics, Purchases, Settings, Daily reminders and Leaderboards sections) is where each
  * sentence comes from, and a new SDK, data flow or analytics event changes this first.
  * The first release has no server and no sign-in: everything is in the save on the phone. The server version
  * (accounts, Apple and Google sign-in, live leaderboards) rewrites the account, leaderboard and sharing sections
@@ -35,7 +35,7 @@ export const veggies = {
   subtitle:
     "Tap tiles into your basket and clear them in threes before the tide comes in. A new daily challenge every day, and 128 paper tiles to collect.",
   support,
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   url: "https://veggies.shoopi.dev",
   ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
   ogAlt: "Veggies Beach: the app icon, an avocado with a pepper, an onion, a dragon fruit and grapes on the sea, beside the name",
@@ -94,6 +94,10 @@ export const veggies = {
       a: `Coins and helpers are added the moment the store confirms the payment. For Remove ads, tap Restore purchases in Settings. If the store charged you and nothing arrived, email me with your player ID and the store's receipt, and I will sort it out.`,
     },
     {
+      q: "How do I turn the daily reminders on or off?",
+      a: "In Settings, use the Notifications switch. Reminders come at 10:00 your time on days your challenge is still open, and stop after three days away until you open the game again. If your phone has notifications for Veggies Beach turned off, the game offers to open your phone's settings.",
+    },
+    {
       q: "Where is my player ID?",
       a: "At the bottom of Settings, beside the game's version. It is a random code made on your phone, and it helps me find what happened when you write in.",
     },
@@ -143,7 +147,7 @@ export const veggies = {
           ["The tiles you own and the 16 you play with", "My tiles"],
           ["A made-up name, such as Mellow Coral 62, and the tile you chose as your picture", "Your card under the trophy"],
           ["A random player ID, such as K7M2QP, made on your phone", "Settings shows it, so I can help when you write in; PostHog and RevenueCat receive it, as described below"],
-          ["Your settings: sound, haptics and the rest", "So the game stays the way you set it"],
+          ["Your settings: sound, haptics, daily reminders and the rest", "So the game stays the way you set it"],
         ] as [string, string][],
       },
       after: [
@@ -169,10 +173,18 @@ export const veggies = {
       ],
     },
     {
+      id: "reminders",
+      title: "Daily reminders",
+      body: [
+        "Daily reminders are off until you turn them on, after a daily challenge win or in Settings, and your phone asks for your permission first. Once they are on, the game reminds you at 10:00 your time on the next three days that still have a challenge to win, and goes quiet after that until you open the game again.",
+        "Your phone schedules and shows the reminders itself, from inside the game. Nothing is sent anywhere to schedule or show them: there is no push service and no notification token. Turn them off in the game's Settings or in your phone's settings; Delete my data takes them away too.",
+      ],
+    },
+    {
       id: "usage",
       title: "How the game is used",
       body: [
-        "The game counts what is done in it, to learn what to make better: when it is opened and put away, which screens are seen, each level started, won, lost or left (with the level, whether it was the tutorial, a level or the daily challenge, how long it took, the helpers used, the tiles left and the score), each helper used, the extra spot or a revive taken and whether with coins or an ad, the tile a daily win dropped, the tutorial's steps, the daily reward claimed, short ads asked for and how they ended, full-screen ads shown, purchases and failed purchases (which product, never a payment detail), and your name or picture changed or your data deleted.",
+        "The game counts what is done in it, to learn what to make better: when it is opened and put away, which screens are seen, each level started, won, lost or left (with the level, whether it was the tutorial, a level or the daily challenge, how long it took, the helpers used, the tiles left and the score), each helper used, the extra spot or a revive taken and whether with coins or an ad, the tile a daily win dropped, the tutorial's steps, the daily reward claimed, daily reminders turned on or off and whether your phone allows notifications, short ads asked for and how they ended, full-screen ads shown, purchases and failed purchases (which product, never a payment detail), and your name or picture changed or your data deleted.",
         "When the game runs into an error, it reports it too: the error's message and where in the game's own code it happened. There is no other crash reporting, session recording or heat map.",
         "Each event carries a random identifier PostHog's software makes on your phone, and your player ID. Every event also carries your phone's system and model, its screen size, the game's version and your language. They never carry your name from the game, and there is no other name, email or account for them to carry.",
         "The events go from your phone to PostHog, in its EU cloud. PostHog may work out roughly where an event came from, its country and city, from the internet address it came from, and is set to discard the address without storing it.",
@@ -186,6 +198,7 @@ export const veggies = {
         "Usage counts and error reports, to PostHog, as described above.",
         "Purchases. Coins, helper packs, bundles and Remove ads are bought through Apple or Google with your store account, and I never see your card details. RevenueCat checks each purchase on the game's behalf, so what you bought is credited once, and Remove ads can be restored. RevenueCat receives your player ID, the store's receipt, and basic device and app version information, and never your progress. The store also asks it for your store's prices, so they show in your currency.",
         "Your phone's backup, to Apple or Google, if you have it turned on, as described above.",
+        "Daily reminders never leave your phone: it schedules and shows them itself.",
         "Nothing else. Your name, your picture and your daily wins stay on your phone: the leaderboards with other players are not here yet.",
       ],
     },
