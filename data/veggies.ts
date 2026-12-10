@@ -38,7 +38,7 @@ export const veggies = {
   updated: "2026-12-09",
   url: "https://veggies.shoopi.dev",
   ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
-  ogAlt: "Veggies Beach: the app icon, an avocado with a pepper, an onion, a dragon fruit and grapes on the sea, beside the name",
+  ogAlt: "Veggies Beach: the app icon, a dolphin tile among banana, watermelon, cherry and blueberry tiles on the beach, beside the name",
   store: {
     ios: { status: "live" as "soon" | "live", url: "https://apps.apple.com/app/veggies-beach-mahjong-puzzle/id6844932924" },
     // no /android waitlist page: Android testers come through /beta, so the apps list links Google Play only once live
