@@ -228,8 +228,8 @@ export default async function Home() {
               <h2 id="springboard-h" className="sr-only">
                 Apps
               </h2>
-              {/* 2x2 on phones and beside the goal, one row of four on tablets */}
-              <div className="grid w-fit grid-cols-2 content-center gap-x-[30px] gap-y-[22px] py-1 sm:grid-cols-4 lg:grid-cols-2">
+              {/* two across on phones and beside the goal, one row of all of them on tablets */}
+              <div className="grid w-fit grid-cols-2 content-center gap-x-[30px] gap-y-[22px] py-1 sm:grid-cols-5 lg:grid-cols-2">
                 {site.apps.map((p, i) => (
                   <AppIcon key={p.name} p={p} delay={T.home + i * 0.06} />
                 ))}

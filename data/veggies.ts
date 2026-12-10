@@ -26,7 +26,7 @@ export const supportMail = (() => {
  * The first release has no server and no sign-in: everything is in the save on the phone. The server version
  * (accounts, Apple and Google sign-in, live leaderboards) rewrites the account, leaderboard and sharing sections
  * before it ships.
- * Unlisted until launch (app/veggies/layout.tsx says what to switch on).
+ * Public since the App Store release on 2026-12-10; /beta stays unlisted until Google Play opens the game to everyone.
  */
 export const veggies = {
   name: "Veggies Beach",
@@ -40,8 +40,9 @@ export const veggies = {
   ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
   ogAlt: "Veggies Beach: the app icon, an avocado with a pepper, an onion, a dragon fruit and grapes on the sea, beside the name",
   store: {
-    ios: { status: "soon" as "soon" | "live", url: "" },
-    android: { status: "soon" as "soon" | "live", url: "" },
+    ios: { status: "live" as "soon" | "live", url: "https://apps.apple.com/app/veggies-beach-mahjong-puzzle/id6844932924" },
+    // no /android waitlist page: Android testers come through /beta, so the apps list links Google Play only once live
+    android: { status: "soon" as "soon" | "live", url: "", waitlist: false },
   },
   // until Google Play opens the game to everyone: a closed test needs 12 testers for 14 days (/beta, unlisted, as
   // WordLah's and Eureka's). shoopi-testers is the one group for all the apps

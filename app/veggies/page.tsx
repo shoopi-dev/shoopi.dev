@@ -8,7 +8,7 @@ import { BackLink, HOME_URL, StoreBadge, StoreTrademarks } from "@/components/st
 import { social } from "@/lib/seo";
 
 const description =
-  "Veggies Beach is a tile matching game on the beach: clear the tiles in threes before the tide comes in, play the daily challenge, and collect 128 paper tiles. Coming soon to iPhone and Android.";
+  "Veggies Beach is a tile matching game on the beach: clear the tiles in threes before the tide comes in, play the daily challenge, and collect 128 paper tiles. Out now on iPhone, and coming soon to Android.";
 
 export const metadata: Metadata = {
   title: { absolute: v.title },
