@@ -145,6 +145,16 @@ export const site = {
       revenue: 0,
       link: "https://wordlah.shoopi.dev",
     },
+    {
+      name: "Veggies Beach",
+      emoji: "🥑",
+      icon: "/veggies/icon.png",
+      description:
+        "Tile matching game on the beach: clear the tiles in threes before the tide comes in, and collect 128 paper tiles.",
+      status: "live",
+      revenue: 0,
+      link: "https://veggies.shoopi.dev",
+    },
   ] satisfies Project[]) as Project[],
   work: {
     tagline: "Websites, systems, and R&D for people building something real.",

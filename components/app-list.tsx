@@ -3,11 +3,12 @@ import { site } from "@/data/site";
 import { stampstory } from "@/data/stampstory";
 import { eureka } from "@/data/eureka";
 import { wordlah } from "@/data/wordlah";
+import { veggies } from "@/data/veggies";
 import { externalProps } from "@/lib/link";
 import { Pop } from "./animate";
 
 /* each app's own page data: its tagline and where to get it */
-const pages = { [stampstory.name]: stampstory, [eureka.name]: eureka, [wordlah.name]: wordlah };
+const pages = { [stampstory.name]: stampstory, [eureka.name]: eureka, [wordlah.name]: wordlah, [veggies.name]: veggies };
 
 /** the apps in words, under the springboard: the icons above do the tapping, this says what each
     app is, so a search for the app finds its page. Two plain rows, no badges */
@@ -23,11 +24,14 @@ export function AppList({ delay = 0, className = "" }: { delay?: number; classNa
         <ul className="mt-4 grid divide-y divide-ink/10 md:grid-cols-2 md:gap-x-10 md:divide-y-0">
           {apps.map((app) => {
             const page = pages[app.name];
+            const android = page.store.android;
             const links = [
               ...(page.store.ios.status === "live" ? [{ label: "App Store ↗", href: page.store.ios.url }] : []),
-              page.store.android.status === "live"
-                ? { label: "Google Play ↗", href: page.store.android.url }
-                : { label: "Android waitlist", href: `${page.url}/android` },
+              ...(android.status === "live"
+                ? [{ label: "Google Play ↗", href: android.url }]
+                : "waitlist" in android && !android.waitlist
+                  ? []
+                  : [{ label: "Android waitlist", href: `${page.url}/android` }]),
             ];
             return (
               <li

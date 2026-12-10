@@ -80,7 +80,8 @@ export function AppIcon({ p, delay = 0 }: { p: Project; delay?: number }) {
           <span className="relative">{p.emoji}</span>
         )}
       </LiquidTile>
-      <span className={`max-w-24 truncate text-sm font-medium ${soon ? "text-ink/45" : ""}`}>
+      {/* wide enough for "Veggies Beach" in the mono face, the longest name */}
+      <span className={`max-w-28 truncate text-sm font-medium ${soon ? "text-ink/45" : ""}`}>
         {soon ? "???" : p.name}
       </span>
       <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusBadge[p.status]}`}>
