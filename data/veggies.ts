@@ -35,7 +35,7 @@ export const veggies = {
   subtitle:
     "Tap tiles into your basket and clear them in threes before the tide comes in. A new daily challenge every day, and 128 paper tiles to collect.",
   support,
-  updated: "2026-12-09",
+  updated: "2026-12-14",
   url: "https://veggies.shoopi.dev",
   ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
   ogAlt: "Veggies Beach: the app icon, a dolphin tile among banana, watermelon, cherry and blueberry tiles on the beach, beside the name",
@@ -111,7 +111,7 @@ export const veggies = {
     },
     {
       q: "How do I change my ad privacy choices?",
-      a: "Where the law asks for it, Settings has a Privacy choices row that opens Google's form again. Veggies Beach never asks to track you on iPhone. On Android, your advertising ID is in your phone's Settings under Security & privacy (or Google), Ads.",
+      a: "Where the law asks for it, Settings has a Privacy choices row that opens Google's form again. On iPhone, whether ads may use your advertising identifier is in your iPhone's Settings under Privacy & Security, Tracking. On Android, your advertising ID is in your phone's Settings under Security & privacy (or Google), Ads.",
     },
     {
       q: "How do I delete my data?",
@@ -129,7 +129,7 @@ export const veggies = {
       title: "The short version",
       body: [
         "Veggies Beach has no account and no sign-in. Your progress, coins, helpers, tiles, daily wins and the made-up name the game gives you are kept on your phone, and nowhere else. Other players never see any of it.",
-        "The game is free and paid for by ads from Google AdMob: a banner at the bottom, a full-screen ad now and then, and short ads you choose to watch for coins and helpers. To show them, Google's ad software in the app collects information from your phone, such as its internet address and how you interact with the ads, and on Android its advertising identifier. In the EEA, the UK and Switzerland the game asks for your consent first. Veggies Beach never asks to track you on iPhone.",
+        "The game is free and paid for by ads from Google AdMob: a banner at the bottom, a full-screen ad now and then, and short ads you choose to watch for coins and helpers. To show them, Google's ad software in the app collects information from your phone, such as its internet address and how you interact with the ads, and on Android its advertising identifier. In the EEA, the UK and Switzerland the game asks for your consent first. On iPhone, the game asks once, through Apple's prompt, whether Google's ads may use your advertising identifier; you see the same number of ads either way.",
         "The game counts what is done in it with PostHog, such as levels played and ads watched, and reports its own errors, to learn what to make better: never your name. Purchases go through Apple or Google, and RevenueCat checks them. You can delete everything on your phone in Settings.",
       ],
     },
@@ -167,12 +167,12 @@ export const veggies = {
       id: "ads",
       title: "Ads",
       body: [
-        "Ads are served by Google AdMob, through the Google Mobile Ads software built into the game. Veggies Beach shows three kinds: a banner at the bottom of the screen; a full-screen ad when the game opens or comes back after a minute or more away, or when you come home from a level, at most once every three minutes and never during the tutorial; and short ads that play only when you tap to watch one, for coins, a helper, the extra spot, a revive or a doubled daily reward.",
+        "Ads are served by Google AdMob, through the Google Mobile Ads software built into the game. Veggies Beach shows three kinds: a banner at the bottom of the screen; a full-screen ad when the game opens or comes back after a minute or more away, or when you come home from a level or go on to the next one, at most once every three minutes and never during the tutorial; and short ads that play only when you tap to watch one, for coins, a helper, the extra spot, a revive or a doubled daily reward.",
       ],
       list: [
-        "What Google collects. To choose, show and measure ads and to prevent fraud, Google's software sends Google information such as your phone's advertising identifier (on Android only), an identifier for this app on your phone, your internet address and the rough location it implies, your phone's model, system and language, the app and its version, and which ads were shown and tapped. Google uses it as its own privacy policy describes, and explains how at policies.google.com/technologies/partner-sites.",
+        "What Google collects. To choose, show and measure ads and to prevent fraud, Google's software sends Google information such as your phone's advertising identifier (on Android, and on iPhone only if you allow tracking), an identifier for this app on your phone, your internet address and the rough location it implies, your phone's model, system and language, the app and its version, and which ads were shown and tapped. Google uses it as its own privacy policy describes, and explains how at policies.google.com/technologies/partner-sites.",
         "Consent. In the EEA, the UK and Switzerland, the game shows Google's consent form before any ads load, and your answer decides whether ads may be personalised and whether Google may store and read information on your phone for ads. Where the law gives you a choice, including in some US states, Privacy choices in Settings opens Google's form again, so you can change your answer at any time.",
-        "No tracking on iPhone. Veggies Beach never asks to track you across other companies' apps and websites, so on iPhone Google does not receive your advertising identifier and ads are not personalised from your activity elsewhere.",
+        "Tracking on iPhone. Once, when you open the game, Google's software shows a short explanation and then Apple's prompt, which asks whether Veggies Beach may track your activity across other companies' apps and websites. Only if you allow it does Google receive your iPhone's advertising identifier, to personalise and measure ads; if you ask the game not to track, it never does, and you see the same number of ads. In the EEA, the UK and Switzerland the prompt comes only after the consent form, and only if you agreed to it. You can change your answer at any time in your iPhone's Settings, under Privacy & Security, Tracking.",
         "On Android, you can reset or delete your advertising ID in your phone's Settings, under Security & privacy (or Google), Ads.",
         "Remove ads, bought in the store, removes the banner and the full-screen ads for good. Short ads for coins and helpers stay available, since you choose each one.",
       ],
