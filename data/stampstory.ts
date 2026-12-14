@@ -31,7 +31,7 @@ export const stampstory = {
     "Mark every country you have ever visited and turn it into a passport. Share it with friends and see where they have been.",
   bundleId: "dev.shoopi.stampstory",
   support,
-  updated: "2026-10-20",
+  updated: "2026-12-14",
   url: "https://stampstory.shoopi.dev",
   ogImage: "https://stampstory.shoopi.dev/stampstory/og-story.jpg", // 1200x630, public/stampstory/og-story.jpg
   developer: {
@@ -184,6 +184,8 @@ export const stampstory = {
           ["Whether welcomes are on, and whether you were offered them", "So the offer is shown once and your choice is kept"],
           ["The country the app last saw you in, and the day it welcomed you to each country", "So a welcome comes once a stay, and not again within a month. Only the two-letter country code is kept, never a position"],
           ["A random identifier for this install", "So usage counts can tell one install from another. It is made by the app, linked to nothing about you, and gone when you delete the app"],
+          ["Usage counts not sent yet", "Counts wait here while there is no connection, such as on a flight, and are sent once there is one. The newest 500 are kept"],
+          ["Whether the app asked where it was installed from, and whether it asked how you found it", "So each is asked once"],
         ] as [string, string][],
       },
     },
@@ -209,8 +211,8 @@ export const stampstory = {
       title: "What leaves your device",
       body: ["Three things, and no more."],
       list: [
-        "Gold. When the app starts, and when you open the Gold screen, it asks RevenueCat whether Gold is active on your store account and what it costs, so a refund or an ended subscription switches Gold off and the prices shown are your store's. Buying or restoring Gold goes through Apple or Google, and RevenueCat validates the receipt on my behalf. RevenueCat receives an anonymous identifier it generates for that install, the store receipt when there is one, and basic device and app version information. It does not receive your name, your countries, or anything else from the app. RevenueCat's own privacy policy applies to that data.",
-        "Usage counts. The app counts what is done in it, to learn what to make better: when it is opened and put away, when onboarding is finished, when a share sheet opens and which share button sends a card (with the kind of card and its style, never what is on it), which theme is picked, when the Gold screen shows and what opened it, when Gold is bought or restored and which plan, when welcomes are turned on or a welcome is tapped, and when the rating page shows. Each count carries the random identifier made for that install, whether Gold is on, your theme, your phone's system and model, the app version, your language and your time zone. Counts never carry your countries, how many you have marked, your name or your position. They go from your phone to PostHog, in its EU cloud. PostHog works out roughly where a count came from, its country, city and area, from the internet address it came from, and then discards the address without storing it.",
+        "Gold. When the app starts, and when you open the Gold screen, it asks RevenueCat whether Gold is active on your store account and what it costs, so a refund or an ended subscription switches Gold off and the prices shown are your store's. Buying or restoring Gold goes through Apple or Google, and RevenueCat validates the receipt on my behalf. RevenueCat receives an anonymous identifier it generates for that install, the random identifier for usage counts (so it can tell PostHog about your subscription, below), the store receipt when there is one, and basic device and app version information. It does not receive your name, your countries, or anything else from the app. RevenueCat's own privacy policy applies to that data.",
+        "Usage counts. The app counts what is done in it, to learn what to make better: when it is opened and put away, which onboarding pages are reached and which one it is finished from, when a share sheet opens and which share button sends a card (with the kind of card and its style, never what is on it), which theme is picked, which tab, the search, the profile and the location button are opened (never what you search for), whether the globe was zoomed and whether your map was changed during a visit (once a visit at most, never which countries or how many), when the Gold screen shows and what opened it, when Gold is bought or restored and which plan, and when a purchase is cancelled or fails, when welcomes are turned on or a welcome is tapped, when the rating page shows, how long the app takes to open and how smoothly the globe turns. On Android it also counts, once, the link the app was installed from, as Google Play tells it (the campaign name, such as a TikTok link; nothing about you). Once, the app asks how you found StampStory, and your answer is counted if you give one. Each count carries the random identifier made for that install, whether Gold is on, your theme, your phone's system and model, the app version, your language and your time zone. Counts never carry your countries, how many you have marked, your name or your position. They wait on your phone until there is a connection, then go to PostHog, in its EU cloud. PostHog works out roughly where a count came from, its country, city and area, from the internet address it came from, and then discards the address without storing it. RevenueCat also tells PostHog, under the same random identifier, when Gold is bought, renews, is cancelled, refunded, ends or has a billing problem, with the plan and its price.",
         "The image you share. When you tap Share, the passport image is handed to your phone's share sheet and goes wherever you send it. That is your action and your choice of destination; it does not pass through me.",
       ],
     },
@@ -244,7 +246,7 @@ export const stampstory = {
       title: "Who else is involved",
       list: [
         "Apple and Google process the payment and hold the purchase record. Their terms and privacy policies apply.",
-        "RevenueCat validates receipts and stores the purchase status against an anonymous install identifier.",
+        "RevenueCat validates receipts, stores the purchase status against an anonymous install identifier, and tells PostHog of renewals, cancellations and refunds under the usage counts' identifier.",
         "PostHog keeps the usage counts, in its EU cloud.",
         "Vercel hosts this website.",
       ],
