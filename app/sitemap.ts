@@ -23,6 +23,7 @@ const urls = [
   "https://wordlah.shoopi.dev/terms",
   "https://wordlah.shoopi.dev/delete-account",
   "https://veggies.shoopi.dev",
+  "https://veggies.shoopi.dev/android",
   "https://veggies.shoopi.dev/support",
   "https://veggies.shoopi.dev/privacy",
   "https://veggies.shoopi.dev/terms",

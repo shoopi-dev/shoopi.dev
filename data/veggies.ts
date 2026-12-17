@@ -26,7 +26,7 @@ export const supportMail = (() => {
  * The first release has no server and no sign-in: everything is in the save on the phone. The server version
  * (accounts, Apple and Google sign-in, live leaderboards) rewrites the account, leaderboard and sharing sections
  * before it ships.
- * Public since the App Store release on 2026-12-10; /beta stays unlisted until Google Play opens the game to everyone.
+ * Public since the App Store release on 2026-12-10; /beta stays out of search, linked only from /android, until Google Play opens the game to everyone.
  */
 export const veggies = {
   name: "Veggies Beach",
@@ -35,14 +35,23 @@ export const veggies = {
   subtitle:
     "Tap tiles into your basket and clear them in threes before the tide comes in. A new daily challenge every day, and 128 paper tiles to collect.",
   support,
-  updated: "2026-12-14",
+  updated: "2026-12-17",
   url: "https://veggies.shoopi.dev",
   ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
   ogAlt: "Veggies Beach: the app icon, a dolphin tile among banana, watermelon, cherry and blueberry tiles on the beach, beside the name",
   store: {
     ios: { status: "live" as "soon" | "live", url: "https://apps.apple.com/app/veggies-beach-mahjong-puzzle/id6844932924" },
-    // no /android waitlist page: Android testers come through /beta, so the apps list links Google Play only once live
-    android: { status: "soon" as "soon" | "live", url: "", waitlist: false },
+    // until Google Play opens the game to everyone, /get, the landing page and the apps list send Android phones to the
+    // /android waitlist (since 2026-12-17), which links the closed beta (/beta). date: the day it lands, as /android
+    // says it ("January 5"); empty until Google says
+    android: {
+      status: "soon" as "soon" | "live",
+      url: "",
+      date: "",
+      intro:
+        "We're so excited to bring Veggies Beach to Android! It's in closed beta now, and lands on Google Play in the coming weeks. Join the beta to play it today, and leave your email to hear the day it's out.",
+      beta: "/beta",
+    },
   },
   // until Google Play opens the game to everyone: a closed test needs 12 testers for 14 days (/beta, unlisted, as
   // WordLah's and Eureka's). shoopi-testers is the one group for all the apps
@@ -225,6 +234,7 @@ export const veggies = {
       title: "What this website collects",
       body: [
         "These pages are served from shoopi.dev, which uses Vercel Analytics and Speed Insights. Those measure page views and load performance in aggregate and do not use cookies to identify you or follow you across sites.",
+        "If you join the waitlist for the Android version, the email you give is kept, with when you joined, only to send you the Google Play link the day Veggies Beach is out there. It is never used for anything else or shared, and it is deleted once that email is sent. To be taken off sooner, email me.",
       ],
     },
     {
@@ -242,10 +252,10 @@ export const veggies = {
         "RevenueCat checks purchases and keeps their record against your player ID.",
         "Google shows and measures the ads, and decides how it uses what its ad software collects, under its own privacy policy.",
         "PostHog counts how the game is used and keeps its error reports, in its EU cloud.",
-        "Vercel hosts this website.",
+        "Vercel hosts this website, and Upstash keeps the Android waitlist's emails for it.",
       ],
       after: [
-        "Google, RevenueCat, PostHog and Vercel are companies in the United States, and some of the data may be processed there. Where it comes from the EEA or the UK, the transfer relies on the European Commission's standard contractual clauses or the EU-U.S. Data Privacy Framework.",
+        "Google, RevenueCat, PostHog, Vercel and Upstash are companies in the United States, and some of the data may be processed there. Where it comes from the EEA or the UK, the transfer relies on the European Commission's standard contractual clauses or the EU-U.S. Data Privacy Framework.",
         "Nobody else. I do not sell your data or hand it to anyone.",
       ],
     },

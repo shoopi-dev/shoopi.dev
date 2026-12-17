@@ -62,6 +62,17 @@ export default function VeggiesPage() {
               delay={T.hero + 0.38}
             />
           </div>
+          {v.store.android.status !== "live" && (
+            <Rise as="p" delay={T.hero + 0.42} className="text-sm text-ink/60">
+              On Android?{" "}
+              <Link
+                href="/veggies/android"
+                className="font-semibold whitespace-nowrap text-ink underline decoration-dotted underline-offset-4"
+              >
+                Join the waitlist
+              </Link>
+            </Rise>
+          )}
           <Rise
             as="p"
             delay={T.hero + 0.46}

@@ -29,9 +29,7 @@ export function AppList({ delay = 0, className = "" }: { delay?: number; classNa
               ...(page.store.ios.status === "live" ? [{ label: "App Store ↗", href: page.store.ios.url }] : []),
               ...(android.status === "live"
                 ? [{ label: "Google Play ↗", href: android.url }]
-                : "waitlist" in android && !android.waitlist
-                  ? []
-                  : [{ label: "Android waitlist", href: `${page.url}/android` }]),
+                : [{ label: "Android waitlist", href: `${page.url}/android` }]),
             ];
             return (
               <li

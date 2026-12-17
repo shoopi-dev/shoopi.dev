@@ -17,6 +17,9 @@ assert.deepEqual(await join("stampstory", "b@example.com"), { place: 1 });
 assert.ok((await join("eureka", "not an email")).problem);
 assert.ok((await join("eureka", `${"a".repeat(250)}@example.com`)).problem);
 assert.ok((await join("nope", "c@example.com")).problem);
+// a list is named by the app's subdomain, not its name
+assert.deepEqual(await join("veggies", "a@example.com"), { place: 1 });
+assert.ok((await join("veggies beach", "a@example.com")).problem);
 // each platform has a list of its own, and there are only the two
 assert.deepEqual(await join("wordlah", "a@example.com", "ios"), { place: 1 });
 assert.deepEqual(await join("wordlah", "b@example.com", "ios"), { place: 2 });

@@ -59,7 +59,7 @@ export function storeLink(
 
 /**
  * Where this visit came from, as an App Store campaign name: `?c=` when the link says so (`/get?c=reddit`), else the
- * in-app browser it opened in (Instagram and Facebook name themselves in the user agent), else a Reddit or X referrer
+ * in-app browser it opened in (Instagram, Facebook and TikTok name themselves in the user agent), else a Reddit or X referrer
  * (X sends every link through t.co), else "web". Reddit's iOS app opens links in a plain Safari view that sends no
  * referrer, so Reddit posts should carry `?c=reddit`.
  */
@@ -69,6 +69,8 @@ export function campaignOf(url: string, userAgent: string | null, referer: strin
   const ua = userAgent ?? "";
   if (/Instagram/.test(ua)) return "instagram";
   if (/FBAN|FBAV|FB_IAB/.test(ua)) return "facebook";
+  // TikTok's in-app browser names its old app id (musical_ly, trill on Android) or its web view, rarely "TikTok"
+  if (/musical_ly|trill_|BytedanceWebview|TikTok/.test(ua)) return "tiktok";
   const from = hostOf(referer);
   if (/(^|\.)reddit\.com$/.test(from)) return "reddit";
   if (/^(t\.co|(.+\.)?x\.com|(.+\.)?twitter\.com)$/.test(from)) return "x";
