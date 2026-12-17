@@ -4,7 +4,7 @@ import { Rise, Pop } from "@/components/animate";
 import { FooterLinks, footerClass } from "@/components/doc";
 import { BackLink } from "@/components/stampstory";
 import { WaitlistForm } from "@/components/waitlist-form";
-import { externalProps } from "@/lib/link";
+import { appSlug, externalProps } from "@/lib/link";
 import { social } from "@/lib/seo";
 
 type Store = { status: "soon" | "live"; url: string; date?: string };
@@ -25,7 +25,7 @@ const PLATFORM = {
  *   export const metadata = waitlistMetadata(app, "ios");
  *   export default function Page() { return <AppWaitlist app={app} platform="ios" links={appDoc.links} />; }
  *
- * The app's name, in lower case, names its list, its icon (public/<app>/icon.png) and its home (/<app>).
+ * The app's subdomain (appSlug) names its list, its icon (public/<app>/icon.png) and its home (/<app>).
  * `store.<platform>.date` is the day as the page says it ("November 12"); empty, the page says "soon".
  */
 export type WaitlistApp = {
@@ -62,7 +62,7 @@ export function AndroidWaitlist({ app, links }: { app: WaitlistApp; links: DocAp
 }
 
 export function AppWaitlist({ app, platform, links }: { app: WaitlistApp; platform: Platform; links: DocApp["links"] }) {
-  const slug = app.name.toLowerCase();
+  const slug = appSlug(app.url);
   const p = PLATFORM[platform];
   const store = app.store[platform];
   const other = app.store[p.other];
