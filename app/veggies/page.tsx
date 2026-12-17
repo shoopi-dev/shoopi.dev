@@ -67,7 +67,7 @@ export default function VeggiesPage() {
               On Android?{" "}
               <Link
                 href="/veggies/android"
-                className="font-semibold text-ink underline decoration-dotted underline-offset-4"
+                className="font-semibold whitespace-nowrap text-ink underline decoration-dotted underline-offset-4"
               >
                 Join the waitlist
               </Link>

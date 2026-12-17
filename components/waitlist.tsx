@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { DocApp } from "@/data/legal";
 import { Rise, Pop } from "@/components/animate";
 import { FooterLinks, footerClass } from "@/components/doc";
@@ -7,7 +8,11 @@ import { WaitlistForm } from "@/components/waitlist-form";
 import { appSlug, externalProps } from "@/lib/link";
 import { social } from "@/lib/seo";
 
-type Store = { status: "soon" | "live"; url: string; date?: string };
+/**
+ * A store, as its waitlist sees it. `intro` is the page's own words before the email field, in place of the usual
+ * ones; `beta` is the path of the app's beta sign-up (/beta), linked under the form while there is one.
+ */
+type Store = { status: "soon" | "live"; url: string; date?: string; intro?: string; beta?: string };
 
 /** The platform a waitlist is for: its page is /<platform>, its list waitlist:<app>:<platform>. */
 export type Platform = "android" | "ios";
@@ -91,13 +96,28 @@ export function AppWaitlist({ app, platform, links }: { app: WaitlistApp; platfo
             Coming {store.date || "soon"}
           </Rise>
           <Rise as="p" delay={T.hero + 0.22} className="max-w-xl text-balance text-ink/70">
-            {other.status === "live" && `${app.name} is already on ${PLATFORM[p.other].store}. `}
-            {store.date ? `The ${p.device} version lands on ${store.date}. ` : `The ${p.device} version is on its way. `}
-            {`Leave your email and I'll send you the ${p.storeLink} link the day it's live. Nothing else, ever.`}
+            {store.intro ?? (
+              <>
+                {other.status === "live" && `${app.name} is already on ${PLATFORM[p.other].store}. `}
+                {store.date ? `The ${p.device} version lands on ${store.date}. ` : `The ${p.device} version is on its way. `}
+                {`Leave your email and I'll send you the ${p.storeLink} link the day it's live. Nothing else, ever.`}
+              </>
+            )}
           </Rise>
           <Rise delay={T.form} className="mt-2 flex w-full justify-center">
             <WaitlistForm app={slug} platform={platform} date={store.date} />
           </Rise>
+          {store.beta && (
+            <Rise as="p" delay={T.form + 0.06} className="text-sm text-ink/60">
+              Want to play now?{" "}
+              <Link
+                href={`/${slug}${store.beta}`}
+                className="font-semibold whitespace-nowrap text-ink underline decoration-dotted underline-offset-4"
+              >
+                Join the beta
+              </Link>
+            </Rise>
+          )}
         </section>
 
         <div className="mt-auto flex flex-col items-center pt-24">

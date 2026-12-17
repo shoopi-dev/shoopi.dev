@@ -26,7 +26,7 @@ export const supportMail = (() => {
  * The first release has no server and no sign-in: everything is in the save on the phone. The server version
  * (accounts, Apple and Google sign-in, live leaderboards) rewrites the account, leaderboard and sharing sections
  * before it ships.
- * Public since the App Store release on 2026-12-10; /beta stays unlisted until Google Play opens the game to everyone.
+ * Public since the App Store release on 2026-12-10; /beta stays out of search, linked only from /android, until Google Play opens the game to everyone.
  */
 export const veggies = {
   name: "Veggies Beach",
@@ -42,9 +42,16 @@ export const veggies = {
   store: {
     ios: { status: "live" as "soon" | "live", url: "https://apps.apple.com/app/veggies-beach-mahjong-puzzle/id6844932924" },
     // until Google Play opens the game to everyone, /get, the landing page and the apps list send Android phones to the
-    // /android waitlist (since 2026-12-17; testers still come through /beta). date: the day it lands, as /android says
-    // it ("January 5"); empty until Google says
-    android: { status: "soon" as "soon" | "live", url: "", date: "" },
+    // /android waitlist (since 2026-12-17), which links the closed beta (/beta). date: the day it lands, as /android
+    // says it ("January 5"); empty until Google says
+    android: {
+      status: "soon" as "soon" | "live",
+      url: "",
+      date: "",
+      intro:
+        "We're so excited to bring Veggies Beach to Android! It's in closed beta now, and lands on Google Play in the coming weeks. Join the beta to play it today, and leave your email to hear the day it's out.",
+      beta: "/beta",
+    },
   },
   // until Google Play opens the game to everyone: a closed test needs 12 testers for 14 days (/beta, unlisted, as
   // WordLah's and Eureka's). shoopi-testers is the one group for all the apps

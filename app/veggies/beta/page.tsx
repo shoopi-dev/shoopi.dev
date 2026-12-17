@@ -10,7 +10,7 @@ const title = "Veggies Beach for Android: join the beta";
 const description =
   "Google Play needs 12 testers for 14 days before Veggies Beach can launch on Android. Join in two minutes, free, and play the daily challenge before everyone else.";
 
-// As WordLah's and Eureka's /beta: for the testers Itay sends here himself, kept out of search.
+// As WordLah's and Eureka's /beta, kept out of search: for the testers Itay sends here himself, and linked from /android.
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
