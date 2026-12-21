@@ -35,7 +35,7 @@ export const veggies = {
   subtitle:
     "Tap tiles into your basket and clear them in threes before the tide comes in. A new daily challenge every day, and 128 paper tiles to collect.",
   support,
-  updated: "2026-12-17",
+  updated: "2026-12-21",
   url: "https://veggies.shoopi.dev",
   ogImage: "https://veggies.shoopi.dev/veggies/og.jpg", // 1200x630, public/veggies/og.jpg
   ogAlt: "Veggies Beach: the app icon, a dolphin tile among banana, watermelon, cherry and blueberry tiles on the beach, beside the name",
@@ -201,7 +201,7 @@ export const veggies = {
       id: "usage",
       title: "How the game is used",
       body: [
-        "The game counts what is done in it, to learn what to make better: when it is opened and put away, which screens are seen, each level started, won, lost or left (with the level, whether it was the tutorial, a level or the daily challenge, how long it took, the helpers used, the tiles left and the score), each helper used, the extra spot or a revive taken and whether with coins or an ad, the tile a daily win dropped, the tutorial's steps, the daily reward claimed, daily reminders turned on or off and whether your phone allows notifications, short ads asked for and how they ended, full-screen ads shown and what each ad earned, as Google's software reports it, ads that could not load (which kind, and the error code Google's software gave), purchases and failed purchases (which product, never a payment detail), and your name or picture changed or your data deleted.",
+        "The game counts what is done in it, to learn what to make better: when it is opened and put away, which screens are seen, each level started, won, lost or left (with the level, whether it was the tutorial, a level or the daily challenge, and for the daily challenge which beach it was, how hard, and which try, how long it took, the helpers used, the tiles left and the score), each helper used, the extra spot or a revive taken and whether with coins or an ad, the tile a daily win dropped, the tutorial's steps, the daily reward claimed, daily reminders turned on or off and whether your phone allows notifications, short ads asked for and how they ended, full-screen ads shown and what each ad earned, as Google's software reports it, ads that could not load (which kind, and the error code Google's software gave), purchases and failed purchases (which product, never a payment detail), and your name or picture changed or your data deleted.",
         "When the game runs into an error, it reports it too: the error's message and where in the game's own code it happened. There is no other crash reporting, session recording or heat map.",
         "Each event carries a random identifier PostHog's software makes on your phone, and your player ID. Every event also carries your phone's system and model, its screen size, the game's version and your language. They never carry your name from the game, and there is no other name, email or account for them to carry.",
         "The events go from your phone to PostHog, in its EU cloud. PostHog may work out roughly where an event came from, its country and city, from the internet address it came from, and is set to discard the address without storing it.",
